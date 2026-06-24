@@ -1,0 +1,42 @@
+# Official harness / benchmark repositories vendored under mafbench/repos/.
+# Run: bash scripts/setup_harness_repos.sh
+
+harnesses:
+  claw-eval:
+    repo_dir: repos/claw-eval
+    upstream: https://github.com/claw-eval/claw-eval
+    homepage: https://claw-eval.github.io
+    type: agent_eval
+    entry: "uv sync && claw-eval run --help"
+
+  claw-swe-bench:
+    repo_dir: repos/claw-swe-bench
+    upstream: https://github.com/opensquilla/claw-swe-bench
+    type: swe_eval
+    entry: "python3 run_infer.py --claw <harness> --dataset <dataset> --run_id <id>"
+
+  wildclawbench:
+    repo_dir: repos/WildClawBench
+    upstream: https://github.com/InternLM/WildClawBench
+    homepage: https://internlm.github.io/WildClawBench/
+    type: agent_eval
+    entry: "bash script/run.sh <openclaw|claudecode|codex|hermesagent> --category all"
+
+  harness-audit:
+    repo_dir: repos/everything-claude-code
+    upstream: https://github.com/affaan-m/everything-claude-code
+    type: repo_audit
+    entry: "node scripts/harness-audit.js repo --format text"
+
+  harness-bench:
+    repo_dir: repos/harness-bench
+    upstream: https://github.com/Qihoo360/harness-bench
+    type: agent_eval
+    entry: "clawbench run --adapter <name> --task <task_id>"
+
+  hal-harness:
+    repo_dir: repos/hal-harness
+    upstream: https://github.com/princeton-pli/hal-harness
+    homepage: https://hal.cs.princeton.edu
+    type: unified_eval
+    entry: "hal-eval --help"

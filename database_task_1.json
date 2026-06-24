@@ -1,0 +1,7 @@
+{
+  "task_id": "database/task_1",
+  "score": 0.0,
+  "success": false,
+  "message": "sanity probe",
+  "source": "harness_marble_runtime"
+}

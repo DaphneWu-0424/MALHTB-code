@@ -1,0 +1,32 @@
+# Planner → Executor → Critic multi-agent topology
+name: planner_executor_critic
+description: Fixed three-role pipeline for harness comparability.
+
+agents:
+  - id: planner
+    role: planner
+    prompt_template: prompts/planner_v1.txt
+  - id: executor
+    role: executor
+    prompt_template: prompts/executor_v1.txt
+  - id: critic
+    role: critic
+    prompt_template: prompts/critic_v1.txt
+
+edges:
+  - from: planner
+    to: executor
+    type: handoff
+  - from: executor
+    to: critic
+    type: review
+  - from: critic
+    to: executor
+    type: revise
+    max_loops: 1
+
+settings:
+  max_rounds: 6
+  max_revisions: 1
+  allow_tool_use: true
+  tool_owner: executor

@@ -1,0 +1,44 @@
+# Registry of existing MALHTB benchmark suites (paths relative to MALHTB root)
+benchmarks:
+  appworld:
+    adapter: benchmark_adapters.appworld_adapter.AppWorldAdapter
+    root: appworld
+    smoke_tasks:
+      - 3b8fb7a_1
+    notes: AppWorld tasks under appworld/appworld_root/data/tasks
+
+  taubench:
+    adapter: benchmark_adapters.taubench_adapter.TauBenchAdapter
+    root: taubench
+    smoke_tasks:
+      - tau3_smoke_0
+    notes: Tau-Bench tau1/tau2/tau3 via taubench/repos/tau2-bench
+
+  multiagentbench:
+    adapter: benchmark_adapters.multiagentbench_adapter.MultiAgentBenchAdapter
+    root: multiagentbench
+    smoke_tasks:
+      - research/task_1
+    notes: MARBLE / MultiAgentBench scenarios under configs_generated/
+
+  mafbench:
+    adapter: benchmark_adapters.mafbench_adapter.MAFBenchAdapter
+    root: mafbench
+    smoke_tasks:
+      - single_agent/crew_csqa_smoke
+    notes: MAFBench single/multi-agent suites under repos/MAFBench
+
+  claweval:
+    root: claweval
+    official_eval: claweval/run_claweval_full_eval.sh
+    notes: ClawEval 300 tasks, Pass^3 via claw-eval batch --sandbox --trials 3
+
+  toolathlon:
+    root: toolathlon
+    official_eval: toolathlon/run_toolathlon_full_eval.sh
+    notes: Toolathlon 108 tasks via eval_client (public) or run_parallel.sh (local)
+
+  datascibench:
+    root: datascibench
+    official_eval: datascibench/run_datascibench_full_eval.sh
+    notes: DataSciBench TFC eval via experiments.run_examples + experiments.evaluate

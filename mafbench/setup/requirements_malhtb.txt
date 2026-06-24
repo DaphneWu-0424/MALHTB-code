@@ -1,0 +1,39 @@
+# MALHTB overlay: core MAFBench deps (after conda scipy/sklearn + vLLM).
+# Full upstream pin list: repos/MAFBench/requirements.txt
+crewai==0.175.0
+langchain==0.3.27
+langchain-openai==0.3.32
+langchain-community==0.3.29
+langchain-text-splitters==0.3.10
+chromadb==1.0.20
+datasets==4.0.0
+gdm-concordia==2.1.0
+litellm==1.74.9
+agno
+fastapi
+uvicorn
+slowapi
+python-dotenv
+pyyaml
+requests
+tiktoken
+pytest
+pytest-timeout
+openpyxl
+tabulate
+seaborn
+plotly
+kaleido
+pyvis
+termcolor
+json-repair
+json5
+mistralai
+anthropic
+google-generativeai
+openai-agents
+openagents==0.7.9
+# Pin transformers for vLLM 0.8.5 + Qwen3 (5.x breaks tokenizer API)
+transformers==4.55.4
+tokenizers==0.21.4
+huggingface-hub==0.34.4

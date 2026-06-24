@@ -1,0 +1,50 @@
+# MALHTB harness eval — multiagentbench only (single GPU / shared vLLM)
+run_tag: harness_eval_multiagentbench
+output_dir: results/harness_eval
+
+model_config: configs/model_qwen3_4b_thinking.yaml
+
+execution:
+  mode: sequential
+  start_vllm: false
+  postprocess: true
+
+harness_resources:
+  langgraph:
+    gpu_id: 1
+    vllm_port: 8311
+  agentscope:
+    gpu_id: 1
+    vllm_port: 8311
+  autogen:
+    gpu_id: 1
+    vllm_port: 8311
+
+harnesses:
+  - langgraph
+  - agentscope
+  - autogen
+
+benchmarks:
+  - multiagentbench
+
+topologies:
+  - single_agent
+  - planner_executor_critic
+
+max_tasks_per_benchmark: 2
+
+benchmark_defaults:
+  split: smoke
+  max_tasks: 2
+  evaluator: official
+
+harness_defaults:
+  prompt_version: v1
+  max_steps: 20
+  seed: 42
+  enable_model_call: true
+
+trace:
+  validate_schema: true
+  compute_metrics: true

@@ -1,0 +1,22 @@
+# Planner → Executor two-role topology (no critic)
+name: planner_executor
+description: Planner hands off to executor; no critic revision loop.
+
+agents:
+  - id: planner
+    role: planner
+    prompt_template: prompts/planner_v1.txt
+  - id: executor
+    role: executor
+    prompt_template: prompts/executor_v1.txt
+
+edges:
+  - from: planner
+    to: executor
+    type: handoff
+
+settings:
+  max_rounds: 4
+  max_revisions: 0
+  allow_tool_use: true
+  tool_owner: executor

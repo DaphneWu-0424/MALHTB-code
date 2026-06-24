@@ -1,0 +1,47 @@
+# Harness evaluation smoke matrix: 4 benchmarks x 6 harnesses x 2 topologies x 2 tasks
+run_tag: harness_eval_smoke
+output_dir: results/harness_eval
+
+model_config: configs/model_qwen3_4b_thinking.yaml
+harness_resources: configs/harness_resources.yaml
+
+# Plan B (default): parallel harness workers, each with dedicated GPU + vLLM port.
+execution:
+  mode: parallel_plan_b
+  start_vllm: true
+  postprocess: true
+
+harnesses:
+  - claw-eval
+  - claw-swe-bench
+  - wildclawbench
+  - harness-audit
+  - harness-bench
+  - hal-harness
+
+benchmarks:
+  - appworld
+  - taubench
+  - multiagentbench
+  - mafbench
+
+topologies:
+  - single_agent
+  - planner_executor_critic
+
+max_tasks_per_benchmark: 2
+
+benchmark_defaults:
+  split: smoke
+  max_tasks: 2
+  evaluator: official
+
+harness_defaults:
+  prompt_version: v1
+  max_steps: 20
+  seed: 42
+  enable_model_call: true
+
+trace:
+  validate_schema: true
+  compute_metrics: true

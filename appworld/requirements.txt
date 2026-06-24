@@ -1,0 +1,11 @@
+appworld==0.1.3.post1
+pydantic>=1.9,<2
+sqlmodel>=0.0.8,<0.0.11
+rich>=13,<14
+jsonnet>=0.22.0
+jinja2>=3.1.0
+joblib>=1.3.0
+openai>=1.40.0,<2.0.0
+python-dotenv>=1.0.0
+
+# vLLM 不在此环境安装 — 使用 malhtb-taubench 环境启动推理服务 (见 scripts/start_vllm_server.sh)

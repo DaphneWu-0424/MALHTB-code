@@ -1,0 +1,23 @@
+# Plan B: one dedicated GPU + vLLM port per harness worker (A800 80G).
+# API ports are spaced by 10 — each vLLM may bind an internal worker on (API port + 1).
+default_model_path: /home/test/test12/models/Qwen3-4B-Thinking-2507
+
+harness_resources:
+  claw-eval:
+    gpu_id: 0
+    vllm_port: 8350
+  claw-swe-bench:
+    gpu_id: 1
+    vllm_port: 8360
+  wildclawbench:
+    gpu_id: 2
+    vllm_port: 8370
+  harness-audit:
+    gpu_id: 0
+    vllm_port: 8380
+  harness-bench:
+    gpu_id: 1
+    vllm_port: 8390
+  hal-harness:
+    gpu_id: 2
+    vllm_port: 8400

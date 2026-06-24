@@ -1,0 +1,16 @@
+# Qwen3-4B-Thinking-2507 — default model for harness evaluation
+model_name: Qwen3-4B-Thinking-2507
+model_path: /home/test/test12/models/Qwen3-4B-Thinking-2507
+api_base: http://127.0.0.1:8350/v1
+api_key: EMPTY
+temperature: 0.0
+top_p: 1.0
+max_tokens: 4096
+max_model_len: 16384
+gpu_memory_utilization: 0.92
+
+# Plan B default ports (one per harness; see configs/harness_resources.yaml):
+#   langgraph   -> GPU0, port 8350  (internal worker may use 8351)
+#   agentscope  -> GPU1, port 8360  (internal worker may use 8361)
+#   autogen     -> GPU2, port 8370  (internal worker may use 8371)
+vllm_port: 8350

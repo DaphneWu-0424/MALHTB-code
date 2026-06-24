@@ -1,0 +1,87 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+.eggs/
+dist/
+build/
+.Python
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environments and secrets
+.env
+*.env
+!*.env.example
+.env.*
+!.env.example
+.venv/
+venv/
+env/
+*/venv/
+*/.venv/
+*.conda
+
+# IDE / editor
+.idea/
+.vscode/
+*.swp
+*.swo
+.cursor/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# MALHTB runtime outputs
+logs/
+results/
+runs/
+outputs/
+*.log
+*.pid
+*.out
+nohup.out
+**/nohup_*.log
+
+# Caches and generated Python artifacts
+.cache/
+**/.cache/
+**/__pycache__/
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ipynb_checkpoints/
+
+# Large data, generated configs, and benchmark outputs
+appworld/appworld_root/
+datascibench/results/
+datascibench/repos/
+mafbench/results/
+mafbench/repos/
+mafbench/claw-runtimes/
+mafbench/.cache/
+multiagentbench/results/
+multiagentbench/repos/
+multiagentbench/configs_generated/
+taubench/results/
+taubench/repos/
+taubench/data/
+toolathlon/results/
+toolathlon/repos/
+
+# Generic data/result directories under benchmark checkouts
+data/
+datasets/
+outputs/
+evaluation_results/
+checkpoints/
+models/
+
+# Local smoke / debug configs
+/tmp/harness_*.yaml

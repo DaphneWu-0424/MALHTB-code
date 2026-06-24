@@ -1,0 +1,62 @@
+# Step 3: budget-matched multi-agent evidence run (claw-eval + AppWorld)
+run_tag: harness_eval_step3
+output_dir: results/harness_eval
+
+model_config: configs/model_qwen3_4b_thinking.yaml
+budget_calibration: configs/budget_calibration.yaml
+
+# Single harness; sequential execution with one vLLM on GPU 0.
+execution:
+  mode: sequential
+  start_vllm: true
+  postprocess: true
+  analyze_step3: true
+
+harness_resources:
+  claw-eval:
+    gpu_id: 0
+    vllm_port: 8350
+
+harnesses:
+  - claw-eval
+
+benchmarks:
+  - appworld
+
+# Core four settings for SA vs PEC budget-matched comparison.
+experiment_settings:
+  - id: single_agent_default
+    topology: single_agent
+    budget_profile: default
+  - id: single_agent_budget_matched
+    topology: single_agent
+    budget_profile: budget_matched
+  - id: PEC_default
+    topology: planner_executor_critic
+    budget_profile: default
+  - id: PEC_budget_matched
+    topology: planner_executor_critic
+    budget_profile: budget_matched
+
+# Supplementary middle topology (default budget only).
+supplementary_settings:
+  - id: planner_executor_default
+    topology: planner_executor
+    budget_profile: default
+
+max_tasks_per_benchmark: 25
+
+benchmark_defaults:
+  split: step3
+  max_tasks: 25
+  evaluator: official
+
+harness_defaults:
+  prompt_version: v1
+  max_steps: 20
+  seed: 42
+  enable_model_call: true
+
+trace:
+  validate_schema: true
+  compute_metrics: true

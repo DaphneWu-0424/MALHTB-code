@@ -1,0 +1,15 @@
+# Single-agent baseline topology
+name: single_agent
+description: One agent handles planning, execution, and evaluation internally.
+
+agents:
+  - id: agent_0
+    role: single
+    prompt_template: prompts/single_agent_v1.txt
+
+edges: []
+
+settings:
+  max_rounds: 1
+  allow_tool_use: true
+  tool_owner: agent_0

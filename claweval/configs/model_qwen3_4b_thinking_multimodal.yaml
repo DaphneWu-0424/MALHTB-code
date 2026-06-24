@@ -1,0 +1,16 @@
+# Same agent routing as general split; official multimodal grader defaults.
+model:
+  api_key: ${OPENAI_API_KEY}
+  base_url: ${OPENAI_API_BASE}
+  model_id: ${SERVED_MODEL_NAME}
+  context_window: 32768
+
+judge:
+  api_key: ${JUDGE_API_KEY}
+  base_url: ${JUDGE_BASE_URL}
+  model_id: ${JUDGE_MODEL_ID}
+  enabled: true
+
+defaults:
+  trace_dir: traces
+  tasks_dir: tasks

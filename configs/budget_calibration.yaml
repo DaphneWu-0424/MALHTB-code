@@ -1,0 +1,22 @@
+budget_calibration:
+  source_batch: harness_eval_step3_20260615_024601
+  harness: claw-eval
+  pec_budget_matched:
+    token_cap_stat: p75
+    token_headroom_factor: 1.1
+    min_model_turns:
+      planner_executor_critic: 3
+      planner_executor: 2
+  global:
+    single_agent_default_median_tokens: 1574
+    pec_default_median_tokens: 3655
+    single_agent_default_median_turns: 1
+    pec_default_median_turns: 2
+    single_agent_default_p75_tokens: 1980
+  per_benchmark:
+    appworld:
+      single_agent_default_median_tokens: 2356
+      pec_default_median_tokens: 4652
+      single_agent_default_median_turns: 1
+      pec_default_median_turns: 2
+      single_agent_default_p75_tokens: 3306

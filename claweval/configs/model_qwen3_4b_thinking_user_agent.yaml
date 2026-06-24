@@ -1,0 +1,21 @@
+# multi_turn split: agent on local vLLM; user-agent on external API (official default).
+model:
+  api_key: ${OPENAI_API_KEY}
+  base_url: ${OPENAI_API_BASE}
+  model_id: ${SERVED_MODEL_NAME}
+  context_window: 32768
+
+judge:
+  api_key: ${JUDGE_API_KEY}
+  base_url: ${JUDGE_BASE_URL}
+  model_id: ${JUDGE_MODEL_ID}
+  enabled: true
+
+user_agent:
+  api_key: ${USER_AGENT_API_KEY}
+  base_url: ${JUDGE_BASE_URL}
+  model_id: anthropic/claude-opus-4.6
+
+defaults:
+  trace_dir: traces
+  tasks_dir: tasks

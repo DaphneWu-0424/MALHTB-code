@@ -1,0 +1,3 @@
+# Harness integration dependencies (official repos live under mafbench/repos/)
+openai>=1.40.0
+pyyaml>=6.0
